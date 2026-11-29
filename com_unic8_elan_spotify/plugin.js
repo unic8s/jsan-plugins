@@ -357,18 +357,29 @@ module.exports = {
             const response = await fetch(url);
 
             if (response.status == 500) {
-                outputs.canvasURL = "";
+                outputs.cover = {
+                    fileID: "",
+                    path: ""
+                };
                 return;
             }
 
             const list = (await response.json()).canvasesList;
 
             if (list.length == 0) {
-                outputs.canvasURL = "";
+                outputs.cover = {
+                    fileID: "",
+                    path: ""
+                };
                 return;
             }
 
-            outputs.canvasURL = list[0].canvasUrl;
+            const canvasUrl = list[0].canvasUrl;
+
+            outputs.cover = {
+                fileID: canvasUrl,
+                path: canvasUrl
+            };
         } catch (ex) { }
     }
 }
