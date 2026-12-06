@@ -44,6 +44,8 @@ module.exports = {
     },
 
     grab: async function () {
+        const outputs = this.options.outputs;
+
         try {
             const response = await fetch(this.url);
 
@@ -62,16 +64,17 @@ module.exports = {
                     case "IMG":
                     case "VIDEO":
                     case "AUDIO":
+                    case "SOURCE":
                         data = myElement.src;
                         break;
                     default:
                         data = myElement.innerText;
                 }
 
-                this.outputs.Content = data;
+                outputs.Content = data;
             }
         } catch (ex) {
-            this.options.outputs.Content = ex.toString();
+            outputs.Content = ex.toString();
         }
     }
 }
