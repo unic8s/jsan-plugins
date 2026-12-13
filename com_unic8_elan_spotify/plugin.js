@@ -346,7 +346,7 @@ module.exports = {
             }
         );
     },
-    async getCanvas() {
+    /*getCanvas: async function() {
         const url = [
             'https://spotify-canva.vercel.app/api/canvas?trackId=',
             this.previousID
@@ -357,7 +357,7 @@ module.exports = {
             const response = await fetch(url);
 
             if (response.status == 500) {
-                outputs.cover = {
+                outputs.canvas = {
                     fileID: "",
                     path: ""
                 };
@@ -367,7 +367,7 @@ module.exports = {
             const list = (await response.json()).canvasesList;
 
             if (list.length == 0) {
-                outputs.cover = {
+                outputs.canvas = {
                     fileID: "",
                     path: ""
                 };
@@ -376,10 +376,46 @@ module.exports = {
 
             const canvasUrl = list[0].canvasUrl;
 
-            outputs.cover = {
+            outputs.canvas = {
                 fileID: canvasUrl,
                 path: canvasUrl
             };
         } catch (ex) { }
+    },*/
+    getCanvas: async function() {
+        const url = [
+            'https://www.canvasdownloader.com/canvas?link=spotify:track:',
+            this.previousID
+        ].join('');
+
+        const outputs = this.options.outputs;
+
+        try {
+            const response = await fetch(url);
+
+            if (this.killed) {
+                return;
+            }
+
+            const body = await response.text();
+            const myDOM = new DOMParser().parseFromString(body, "text/html");
+            const myElement = myDOM.querySelector("#canvas_vid source");
+
+            if (myElement && myElement.nodeName == "SOURCE") {
+                const canvasUrl = myElement.src;
+
+                console.log(myElement.src);
+
+                outputs.canvas = {
+                    fileID: canvasUrl,
+                    path: canvasUrl
+                };
+            }
+        } catch (ex) {
+            outputs.canvas = {
+                fileID: "",
+                path: ""
+            };
+        }
     }
 }
