@@ -194,6 +194,10 @@ module.exports = {
                             outputs.album = data.body.item.album.name;
                             outputs.artist = data.body.item.artists[0].name;
                             outputs.duration = data.body.item.duration_ms / 1000;
+                            outputs.canvas = {
+                                fileID: "",
+                                path: ""
+                            };
 
                             refThis.spotifyApi.getMyCurrentPlayingTrack()
                                 .then(function (data) {
