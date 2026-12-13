@@ -232,13 +232,17 @@ module.exports = {
             outputs.album = "";
             outputs.artist = "";
             outputs.duration = 0;
-            outputs.canvasURL = "";
         }
 
         if (this.previousCover != this.coverPath) {
             this.showLogo();
 
             this.previousCover = this.coverPath;
+
+            outputs.canvas = {
+                fileID: "",
+                path: ""
+            };
         }
     },
     handleError: function (error) {
@@ -382,7 +386,7 @@ module.exports = {
             };
         } catch (ex) { }
     },*/
-    getCanvas: async function() {
+    getCanvas: async function () {
         const url = [
             'https://www.canvasdownloader.com/canvas?link=spotify:track:',
             this.previousID
