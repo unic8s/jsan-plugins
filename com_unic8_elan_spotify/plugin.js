@@ -404,8 +404,6 @@ module.exports = {
             if (myElement && myElement.nodeName == "SOURCE") {
                 const canvasUrl = myElement.src;
 
-                console.log(myElement.src);
-
                 outputs.canvas = {
                     fileID: canvasUrl,
                     path: canvasUrl
